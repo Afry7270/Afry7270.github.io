@@ -136,10 +136,9 @@
 
     /* Hero */
     .hero {
-      min-height: 82vh;
       display: flex;
       align-items: center;
-      padding: 85px 0;
+      padding: 32px 0 85px;
     }
 
     .hero-grid,
@@ -483,8 +482,7 @@
       }
 
       .hero {
-        min-height: 0;
-        padding: 65px 0;
+        padding: 24px 0 65px;
       }
 
       .hero-grid,
@@ -941,16 +939,29 @@
       background: linear-gradient(90deg, transparent, rgba(121, 214, 255, 0.28), transparent);
     }
 
+    .heading {
+      position: relative;
+    }
+
+    /* Large faint section number on the right */
     .heading::before {
       counter-increment: sec;
       content: "0" counter(sec);
-      display: block;
-      margin-bottom: 10px;
-      font-family: Consolas, monospace;
-      font-size: 12px;
+      position: absolute;
+      right: 0;
+      top: -48px;
+      font-size: clamp(76px, 11vw, 140px);
       font-weight: 800;
-      letter-spacing: 0.24em;
-      color: var(--accent);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: rgba(165, 177, 191, 0.09);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .heading h2,
+    .heading p {
+      position: relative;
     }
 
     .heading h2::after {
@@ -2206,8 +2217,8 @@
               <h4 class="competition-block-title">Presentation Certificate</h4>
 
               <figure class="competition-photo">
-                <a href="images/ICCIT/certificate.jpeg" target="_blank" rel="noopener noreferrer">
-                  <img src="images/ICCIT/certificate.jpeg" alt="ICCIT 2026 presentation certificate for the Lightweight Vision-Based Object Following Framework paper" loading="lazy">
+                <a href="images/Papers/ICCIT.jpg" target="_blank" rel="noopener noreferrer">
+                  <img src="images/Papers/ICCIT.jpg" alt="ICCIT 2026 presentation certificate for the Lightweight Vision-Based Object Following Framework paper" loading="lazy">
                 </a>
                 <figcaption>ICCIT 2026 presentation certificate</figcaption>
               </figure>
