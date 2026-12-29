@@ -836,6 +836,16 @@
       border-radius: 10px;
     }
 
+    .hl {
+      transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
+    }
+
+    .hl:hover {
+      transform: translateY(-3px);
+      background: rgba(121, 214, 255, 0.07);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
     .hl:nth-child(2) { border-left-color: var(--accent-2); }
     .hl:nth-child(3) { border-left-color: var(--accent-3); }
 
@@ -1323,9 +1333,9 @@
         </div>
 
         <div class="highlights">
-          <div class="hl"><strong>2nd Place</strong><span>Mars Autonomous Rover Rally 2025</span></div>
-          <div class="hl"><strong>ICCIT 2026</strong><span>Research paper presented</span></div>
-          <div class="hl"><strong>Samsung R&amp;D</strong><span>Intern Engineer · Robotics</span></div>
+          <a class="hl" href="#mars-rally"><strong>2nd Place</strong><span>Mars Autonomous Rover Rally 2025</span></a>
+          <a class="hl" href="#iccit-paper"><strong>ICCIT 2026</strong><span>Research paper presented</span></a>
+          <a class="hl" href="#samsung"><strong>Samsung R&amp;D</strong><span>Intern Engineer · Robotics</span></a>
         </div>
       </div>
 
@@ -1736,7 +1746,7 @@
           </div>
         </details>
 
-        <details class="project-accordion competition-accordion">
+        <details id="mars-rally" class="project-accordion competition-accordion">
           <summary>
             <div class="project-summary">
               <span class="project-number">02</span>
@@ -1939,7 +1949,7 @@
 
       <div class="internship-list">
 
-        <details class="project-accordion">
+        <details id="samsung" class="project-accordion">
           <summary>
             <div class="project-summary">
               <span class="project-number">03</span>
@@ -2180,7 +2190,7 @@
       </div>
 
       <div class="research-list">
-        <details class="project-accordion">
+        <details id="iccit-paper" class="project-accordion">
           <summary>
             <div class="project-summary">
               <span class="project-number">01</span>
@@ -2342,6 +2352,30 @@
             }
           });
         }
+      });
+    });
+
+    // Keep jump targets clear of the sticky menu, whatever its height.
+    (function () {
+      const nav = document.querySelector("nav");
+      const setOffset = () => {
+        document.documentElement.style.scrollPaddingTop = nav.offsetHeight + 16 + "px";
+      };
+      window.addEventListener("resize", setOffset);
+      setOffset();
+    })();
+
+    // Highlight cards: open the matching entry, then scroll to it.
+    document.querySelectorAll(".hl").forEach((card) => {
+      card.addEventListener("click", (event) => {
+        const target = document.querySelector(card.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        document.querySelectorAll(".project-accordion").forEach((item) => {
+          item.open = item === target;
+        });
+        target.scrollIntoView({ block: "start" });
+        target.querySelector("summary").focus({ preventScroll: true });
       });
     });
 
